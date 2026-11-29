@@ -30,7 +30,10 @@
         content: " current user is {{ user_output.stdout}} "
         dest: "{{ my_folder }}/t1.txt"
 
-
+     - name: display message only for Baskar
+       ansible.builtin.debug:
+        msg: "Hello Baskar"
+       when: user_output.stdout == "baskarmatheswara"
 
 
 

@@ -1,0 +1,27 @@
+
+---
+- name: my first playbook
+  hosts: local
+
+  tasks:
+   - name: create new folder
+     ansible.builtin.file:
+      path: /tmp/newfolder1
+      state: directory
+
+   - name: create learning file
+     ansible.builtin.copy:
+      content: "Good Start"
+      dest: /tmp/newfolder1/t1.txt
+
+   - name: display message
+     ansible.builtin.debug:
+      msg: "File created successfully"
+
+   - name: current user details
+     ansible.builtin.command: whoami
+     register: user_output
+
+   - name: Display current user
+     ansible.builtin.debug:
+      msg: "Current user is {{ user_output.stdout }}"

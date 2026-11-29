@@ -1,0 +1,38 @@
+
+---
+
+  - name: Variable
+    hosts: local
+
+    vars:
+     my_folder: /tmp/ansible-practice
+
+    tasks:
+     - name: create new folder
+       ansible.builtin.file:
+         path: "{{ my_folder }}"
+         state: directory
+
+     - name: create text file
+       ansible.builtin.file:
+        path: "{{ my_folder}}/t1.txt"
+        state: touch
+     - name: current user details
+       ansible.builtin.command: whoami
+       register: user_output
+
+     - name: display the message
+       ansible.builtin.debug:
+         msg: current user is "{{user_output.stdout}}"
+
+     - name: save the display message
+       ansible.builtin.copy:
+        content: " current user is {{ user_output.stdout}} "
+        dest: "{{ my_folder }}/t1.txt"
+
+
+
+
+
+
+
